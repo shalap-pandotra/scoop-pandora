@@ -1,0 +1,28 @@
+{
+    "version": "0.1.0",
+    "description": "A fast, quiet library browser and EPUB reader for your calibre library.",
+    "homepage": "https://github.com/shalap-pandotra/pandora",
+    "license": "MIT",
+    "notes": "Back up your library folder before editing anything with Pandora. Known limits: https://github.com/shalap-pandotra/pandora#known-limits",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/shalap-pandotra/pandora/releases/download/v0.1.0/Pandora-v0.1.0-windows-x64.zip",
+            "hash": "187c881b4b4938b37e22e0e7857fb5e7ab2e4bde3ea5eedd13449e7ac8894aa0"
+        }
+    },
+    "bin": "Pandora.exe",
+    "shortcuts": [
+        [
+            "Pandora.exe",
+            "Pandora"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/shalap-pandotra/pandora/releases/download/v$version/Pandora-v$version-windows-x64.zip"
+            }
+        }
+    }
+}
