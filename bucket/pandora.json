@@ -30,7 +30,7 @@
         "Set-ItemProperty -LiteralPath \"$classes\\Pandora.epub\\shell\\open\\command\" -Name '(Default)' -Value $open",
         "Add-Key \"$classes\\.epub\\OpenWithProgids\"",
         "New-ItemProperty -LiteralPath \"$classes\\.epub\\OpenWithProgids\" -Name 'Pandora.epub' -Value '' -PropertyType String -Force | Out-Null"
-    ], 
+    ],
     "uninstaller": {
         "script": [
             "# Only a real uninstall removes it. An update keeps it, so a chosen default survives.",
