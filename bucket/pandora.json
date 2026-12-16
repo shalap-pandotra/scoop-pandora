@@ -12,7 +12,6 @@
     },
     "bin": "Pandora.exe",
     "shortcuts": [
-            "shortcuts": [
         [
             "Pandora.exe",
             "Pandora"
@@ -48,7 +47,6 @@
             "}"
         ]
     },
-    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
