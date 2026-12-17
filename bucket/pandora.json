@@ -17,28 +17,33 @@
             "Pandora"
         ]
     ],
-    "post_install": [
-        "# Lists Pandora under 'Open with' for .epub files, for this Windows user. Picking it as the default stays the user's choice.",
+        "post_install": [
+        "# Lists Pandora under 'Open with' for .epub and .azw3 files, for this Windows user. Picking it as the default stays the user's choice.",
         "$classes = 'HKCU:\\Software\\Classes'",
         "$exe = \"$dir\\Pandora.exe\"",
         "$open = '\"' + $exe + '\" \"%1\"'",
         "function Add-Key($path) { if (-not (Test-Path -LiteralPath $path)) { New-Item -Path $path -Force | Out-Null } }",
-        "Add-Key \"$classes\\Pandora.epub\\DefaultIcon\"",
-        "Add-Key \"$classes\\Pandora.epub\\shell\\open\\command\"",
-        "Set-ItemProperty -LiteralPath \"$classes\\Pandora.epub\" -Name '(Default)' -Value 'EPUB book'",
-        "Set-ItemProperty -LiteralPath \"$classes\\Pandora.epub\\DefaultIcon\" -Name '(Default)' -Value \"$exe,0\"",
-        "Set-ItemProperty -LiteralPath \"$classes\\Pandora.epub\\shell\\open\\command\" -Name '(Default)' -Value $open",
-        "Add-Key \"$classes\\.epub\\OpenWithProgids\"",
-        "New-ItemProperty -LiteralPath \"$classes\\.epub\\OpenWithProgids\" -Name 'Pandora.epub' -Value '' -PropertyType String -Force | Out-Null"
+        "foreach ($type in @(@{ ext = 'epub'; name = 'EPUB book' }, @{ ext = 'azw3'; name = 'AZW3 book' })) {",
+        "    $progid = \"$classes\\Pandora.$($type.ext)\"",
+        "    Add-Key \"$progid\\DefaultIcon\"",
+        "    Add-Key \"$progid\\shell\\open\\command\"",
+        "    Set-ItemProperty -LiteralPath $progid -Name '(Default)' -Value $type.name",
+        "    Set-ItemProperty -LiteralPath \"$progid\\DefaultIcon\" -Name '(Default)' -Value \"$exe,0\"",
+        "    Set-ItemProperty -LiteralPath \"$progid\\shell\\open\\command\" -Name '(Default)' -Value $open",
+        "    Add-Key \"$classes\\.$($type.ext)\\OpenWithProgids\"",
+        "    New-ItemProperty -LiteralPath \"$classes\\.$($type.ext)\\OpenWithProgids\" -Name \"Pandora.$($type.ext)\" -Value '' -PropertyType String -Force | Out-Null",
+        "}"
     ],
     "uninstaller": {
         "script": [
             "# Only a real uninstall removes it. An update keeps it, so a chosen default survives.",
             "if ($cmd -eq 'uninstall') {",
             "    $classes = 'HKCU:\\Software\\Classes'",
-            "    Remove-Item -LiteralPath \"$classes\\Pandora.epub\" -Recurse -Force -ErrorAction SilentlyContinue",
             "    Remove-Item -LiteralPath \"$classes\\Applications\\Pandora.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
-            "    Remove-ItemProperty -LiteralPath \"$classes\\.epub\\OpenWithProgids\" -Name 'Pandora.epub' -Force -ErrorAction SilentlyContinue",
+            "    foreach ($ext in @('epub', 'azw3')) {",
+            "        Remove-Item -LiteralPath \"$classes\\Pandora.$ext\" -Recurse -Force -ErrorAction SilentlyContinue",
+            "        Remove-ItemProperty -LiteralPath \"$classes\\.$ext\\OpenWithProgids\" -Name \"Pandora.$ext\" -Force -ErrorAction SilentlyContinue",
+            "    }",
             "}"
         ]
     },
