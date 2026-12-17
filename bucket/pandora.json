@@ -1,13 +1,13 @@
 {
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "A fast, quiet library browser and EPUB reader for your calibre library.",
     "homepage": "https://github.com/shalap-pandotra/pandora",
     "license": "MIT",
     "notes": "Back up your library folder before editing anything with Pandora. Known limits: https://github.com/shalap-pandotra/pandora#known-limits",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/shalap-pandotra/pandora/releases/download/v0.1.1/Pandora-v0.1.1-windows-x64.zip",
-            "hash": "c7fa50741c78e934515aca4e24f5fa6e4d488716a6699a26ee263429ead699e3"
+            "url": "https://github.com/shalap-pandotra/pandora/releases/download/v0.1.2/Pandora-v0.1.2-windows-x64.zip",
+            "hash": "05a8caebb6dc5c9c87d798b1d69791af317f5a064a8833fa1e8ac20fa65a8104"
         }
     },
     "bin": "Pandora.exe",
@@ -17,7 +17,7 @@
             "Pandora"
         ]
     ],
-        "post_install": [
+    "post_install": [
         "# Lists Pandora under 'Open with' for .epub and .azw3 files, for this Windows user. Picking it as the default stays the user's choice.",
         "$classes = 'HKCU:\\Software\\Classes'",
         "$exe = \"$dir\\Pandora.exe\"",
